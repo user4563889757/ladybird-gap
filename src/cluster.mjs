@@ -1,4 +1,4 @@
-import { FAILING_STATUSES } from "./aggregate.mjs";
+import { isFailing } from "./aggregate.mjs";
 
 const VARIANT_TOKENS = new Set([
   "any",
@@ -19,6 +19,9 @@ const VARIANT_TOKENS = new Set([
   "xml",
   "json",
   "txt",
+  "py",
+  "php",
+  "rb",
 ]);
 
 function stripQuery(path) {
@@ -59,7 +62,7 @@ export function clusterFailures(records, { minFailing = 20 } = {}) {
   const groups = new Map();
 
   for (const record of records) {
-    if (!FAILING_STATUSES.has(record.status)) {
+    if (!isFailing(record)) {
       continue;
     }
 

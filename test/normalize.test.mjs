@@ -68,12 +68,17 @@ test("aggregate groups by top-level directory, worst first", () => {
   }
 });
 
-test("aggregate counts fail, error, timeout and crash as failing files", () => {
+test("aggregate counts every failing file, including partial OK files", () => {
   const summary = aggregate(records);
-  const failing = records.filter((r) => ["F", "E", "T", "C"].includes(r.status)).length;
+  const failing = records.filter(
+    (r) =>
+      ["F", "E", "T", "C"].includes(r.status) ||
+      (["P", "O"].includes(r.status) && r.failing > 0),
+  ).length;
   const counted = summary.directories.reduce((sum, row) => sum + row.failingFiles, 0);
 
   assert.equal(counted, failing);
+  assert.equal(summary.failingFiles, failing);
 });
 
 test("aggregate never divides by zero or reports NaN", () => {
@@ -87,6 +92,18 @@ test("aggregate never divides by zero or reports NaN", () => {
   for (const row of summary.directories) {
     assert.equal(Number.isNaN(row.failingSubtests), false);
   }
+});
+
+test("aggregate counts an OK file with failing subtests as failing", () => {
+  const summary = aggregate([
+    { path: "/a/x.html", status: "O", passing: 2, total: 12, failing: 10 },
+    { path: "/a/y.html", status: "O", passing: 5, total: 5, failing: 0 },
+    { path: "/a/z.html", status: "P", passing: 4, total: 4, failing: 0 },
+  ]);
+
+  assert.equal(summary.failingFiles, 1);
+  assert.equal(summary.passingFiles, 2);
+  assert.equal(summary.directories[0].failingFiles, 1);
 });
 
 test("aggregate does not count an unknown status as failing", () => {

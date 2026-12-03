@@ -45,13 +45,17 @@ status letter and a `[passing, total]` subtest count. The URL ends in
 `.json.gz` but the body is plain JSON.
 
 Statuses are passed through unchanged: `P` and `O` pass, `S` skips, `PF` is a
-precondition failure, `F` fails, `E` errors, `T` times out, `C` crashes. Any
-letter outside that set is reported in `index.json` under `unknownStatuses`
-rather than guessed at.
+precondition failure, `F` fails, `E` errors, `T` times out, `C` crashes. `O`
+means the test harness finished; the file can still contain failing subtests,
+so a file counts as failing when it has any failing subtest or a harness status
+of `F`, `E`, `T`, or `C`. Any letter outside that set is reported in
+`index.json` under `unknownStatuses` rather than guessed at.
 
 ## How ranking works
 
-Directories sort by failing subtests. Clusters group failing files by the first
+Directories sort by failing subtests. A file counts as failing when it has any
+failing subtest or a harness status of `F`, `E`, `T`, or `C`; an `O` file with
+partial failures therefore counts. Clusters group failing files by the first
 two path segments and the filename stem after removing variants (`.any.js`,
 `.https.html`, `.tentative`) and numeric suffixes (`-001`). A cluster needs at
 least 20 failing subtests, or at least two files, to appear.

@@ -61,6 +61,16 @@ test("passing files never enter a cluster", () => {
   assert.deepEqual(clusters, []);
 });
 
+test("an OK file with failing subtests enters a cluster", () => {
+  const clusters = clusterFailures([
+    { path: "/webnn/ops/a-1.html", status: "O", passing: 2, total: 12, failing: 10 },
+    { path: "/webnn/ops/a-2.html", status: "O", passing: 1, total: 11, failing: 10 },
+  ]);
+
+  assert.equal(clusters.length, 1);
+  assert.equal(clusters[0].failingSubtests, 20);
+});
+
 test("clusters sort by failing subtests then file count", () => {
   const clusters = clusterFailures([
     record("/a/x-1.html", 10),

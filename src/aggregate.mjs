@@ -7,6 +7,17 @@ function topLevelDirectory(path) {
   return first ?? "(root)";
 }
 
+export function isFailing(record) {
+  return (
+    FAILING_STATUSES.has(record.status) ||
+    (PASSING_STATUSES.has(record.status) && record.failing > 0)
+  );
+}
+
+export function isPassing(record) {
+  return PASSING_STATUSES.has(record.status) && record.failing === 0;
+}
+
 /**
  * @param {Array<{ path: string, status: string, passing: number, total: number, failing: number }>} records
  */
@@ -17,6 +28,8 @@ export function aggregate(records) {
 
   let subtestsPassing = 0;
   let subtestsTotal = 0;
+  let passingFiles = 0;
+  let failingFiles = 0;
 
   for (const record of records) {
     if (KNOWN_STATUSES.includes(record.status)) {
@@ -24,6 +37,13 @@ export function aggregate(records) {
     } else {
       unknownStatuses.add(record.status);
       statusCounts[record.status] = (statusCounts[record.status] ?? 0) + 1;
+    }
+
+    if (isPassing(record)) {
+      passingFiles += 1;
+    }
+    if (isFailing(record)) {
+      failingFiles += 1;
     }
 
     subtestsPassing += record.passing;
@@ -47,7 +67,7 @@ export function aggregate(records) {
     row.subtestsPassing += record.passing;
     row.subtestsTotal += record.total;
     row.failingSubtests += record.failing;
-    if (FAILING_STATUSES.has(record.status)) {
+    if (isFailing(record)) {
       row.failingFiles += 1;
     }
   }
@@ -58,6 +78,8 @@ export function aggregate(records) {
 
   return {
     fileCount: records.length,
+    passingFiles,
+    failingFiles,
     statusCounts,
     subtestsPassing,
     subtestsTotal,
