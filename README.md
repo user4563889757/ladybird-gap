@@ -16,8 +16,8 @@ tests that probably share a cause, and writes one static page.
 - The largest directory gaps, with the change since the previous stored run.
 - Clusters of failing files whose names share a directory and stem. A cluster
   is a hint that one missing feature sits behind many tests.
-- Every timeout and crash in the run. These are usually single-engine bugs and
-  the cheapest place to start.
+- Timeouts and crashes, listed in full up to 200 of each. These are usually
+  single-engine bugs and the cheapest place to start.
 
 ## Requirements
 
@@ -44,9 +44,10 @@ file for the newest run. That file is a JSON object keyed by test path, with a
 status letter and a `[passing, total]` subtest count. The URL ends in
 `.json.gz` but the body is plain JSON.
 
-Statuses are passed through unchanged: `P` and `O` pass, `S` skips, `PF` is a
-precondition failure, `F` fails, `E` errors, `T` times out, `C` crashes. `O`
-means the test harness finished; the file can still contain failing subtests,
+Statuses are passed through unchanged: `P` and `O` are harness passes, `S`
+skips, `PF` is a precondition failure, `F` fails, `E` errors, `T` times out, `C`
+crashes. `O` means the harness finished; the file can still contain failing
+subtests,
 so a file counts as failing when it has any failing subtest or a harness status
 of `F`, `E`, `T`, or `C`. Any letter outside that set is reported in
 `index.json` under `unknownStatuses` rather than guessed at.
