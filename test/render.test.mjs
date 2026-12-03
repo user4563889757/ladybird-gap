@@ -104,6 +104,22 @@ test("the page omits the delta column cleanly with no previous run", () => {
   const { html } = renderFixture({ previousRun: null, delta: [] });
   assert.doesNotMatch(html, /abcdef1234/);
   assert.match(html, /first stored run/i);
+  assert.doesNotMatch(html, /<th scope="col">Change<\/th>/);
+});
+
+test("file counts read as singular when there is one file", () => {
+  const one = {
+    key: "webnn / op",
+    label: "webnn / op",
+    directory: "webnn",
+    stem: "op",
+    failingFiles: 1,
+    failingSubtests: 40,
+    files: ["/webnn/op-1.html"],
+  };
+  const { html } = renderFixture({ clusters: [one] });
+  assert.match(html, /40 subtests · 1 file/);
+  assert.doesNotMatch(html, /1 files/);
 });
 
 test("the directory table caps at thirty rows and keeps the rest reachable", () => {

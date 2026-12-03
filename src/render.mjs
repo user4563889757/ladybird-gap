@@ -35,6 +35,10 @@ function escapeHtml(value) {
     .replaceAll("'", "&#39;");
 }
 
+function countOf(value, singular) {
+  return `${formatNumber(value)} ${value === 1 ? singular : `${singular}s`}`;
+}
+
 function formatDelta(value) {
   if (value === undefined || value === null) {
     return { text: "—", className: "flat" };
@@ -70,13 +74,14 @@ ${rows
 </dl>`;
 }
 
-function renderDirectories(summary, delta) {
+function renderDirectories(summary, delta, previousRun) {
   const byName = new Map(delta.map((row) => [row.name, row.delta]));
   const totalFailing = summary.directories.reduce((sum, row) => sum + row.failingSubtests, 0);
   const worst = Math.max(1, ...summary.directories.map((row) => row.failingSubtests));
   const shown = summary.directories.slice(0, 30);
   const rest = summary.directories.slice(30);
 
+  const compare = Boolean(previousRun);
   const rows = shown.map((row) => {
     const change = formatDelta(byName.get(row.name));
     const share = totalFailing ? (row.failingSubtests / totalFailing) * 100 : 0;
@@ -88,8 +93,11 @@ function renderDirectories(summary, delta) {
           <span class="bar" aria-hidden="true"><span style="width:${bar}%"></span></span>
         </td>
         <td data-label="Share of gap">${share.toFixed(1)}%</td>
-        <td data-label="Failing files">${formatNumber(row.failingFiles)}</td>
-        <td data-label="Change" class="${change.className}">${change.text}</td>
+        <td data-label="Failing files">${formatNumber(row.failingFiles)}</td>${
+          compare
+            ? `\n        <td data-label="Change" class="${change.className}">${change.text}</td>`
+            : ""
+        }
       </tr>`;
   });
 
@@ -109,14 +117,17 @@ ${rest
 
   return `<div class="tablewrap">
   <table class="dirs">
-    <caption>Top ${formatNumber(shown.length)} of ${formatNumber(summary.directories.length)} directories by failing subtests. Change compares with the previous stored run.</caption>
+    <caption>Top ${formatNumber(shown.length)} of ${formatNumber(summary.directories.length)} directories by failing subtests.${
+      compare ? " Change compares with the previous stored run." : ""
+    }</caption>
     <thead>
       <tr>
         <th scope="col">Directory</th>
         <th scope="col">Failing subtests</th>
         <th scope="col">Share of gap</th>
-        <th scope="col">Failing files</th>
-        <th scope="col">Change</th>
+        <th scope="col">Failing files</th>${
+          compare ? '\n        <th scope="col">Change</th>' : ""
+        }
       </tr>
     </thead>
     <tbody>
@@ -145,7 +156,7 @@ function renderClusters(clusters) {
     return `    <li data-cluster="${escapeHtml(cluster.key)}">
       <div class="cluster-head">
         <span class="cluster-label">${escapeHtml(cluster.label)}</span>
-        <span class="cluster-score">${formatNumber(cluster.failingSubtests)} subtests · ${formatNumber(cluster.failingFiles)} files</span>
+        <span class="cluster-score">${countOf(cluster.failingSubtests, "subtest")} · ${countOf(cluster.failingFiles, "file")}</span>
       </div>
       <details>
         <summary>Show files</summary>
@@ -265,10 +276,10 @@ h3 span { color: var(--muted); font-weight: 400; font-variant-numeric: tabular-n
 .cols { display: grid; grid-template-columns: minmax(0, 1.55fr) minmax(0, 1fr); gap: 2.5rem; margin-top: 2.5rem; align-items: start; }
 .cols > section { margin-top: 0; }
 
-.tablewrap { background: var(--surface); border: 1px solid var(--rule); border-radius: var(--radius); overflow: hidden; }
+.tablewrap { padding: 0.6rem; background: var(--surface); border: 1px solid var(--rule); border-radius: var(--radius); overflow: hidden; }
 table { width: 100%; border-collapse: collapse; }
-caption { text-align: left; padding: 0.75rem 1rem; color: var(--muted); font-size: 0.8125rem; border-bottom: 1px solid var(--rule); }
-th, td { padding: 0.55rem 1rem; text-align: right; font-variant-numeric: tabular-nums; }
+caption { text-align: left; padding: 0 0.4rem 0.7rem; color: var(--muted); font-size: 0.8125rem; border-bottom: 1px solid var(--rule); }
+th, td { padding: 0.55rem 0.4rem; text-align: right; font-variant-numeric: tabular-nums; }
 thead th { font-size: 0.75rem; font-weight: 600; letter-spacing: 0.04em; text-transform: uppercase; color: var(--muted); border-bottom: 1px solid var(--rule); }
 thead th:first-child, tbody th { text-align: left; }
 tbody th { font-weight: 550; }
@@ -282,8 +293,8 @@ tbody tr:hover { background: #fcfbf8; }
 .flat { color: var(--muted); }
 
 .rest { border-top: 1px solid var(--rule); }
-.rest > summary { padding: 0.6rem 1rem; font-size: 0.8125rem; }
-.rest ul { list-style: none; margin: 0; padding: 0 1rem 0.75rem; display: grid; grid-template-columns: repeat(auto-fill, minmax(13rem, 1fr)); gap: 0.1rem 1.5rem; }
+.rest > summary { padding: 0.6rem 0.4rem; font-size: 0.8125rem; }
+.rest ul { list-style: none; margin: 0; padding: 0 0.4rem 0.75rem; display: grid; grid-template-columns: repeat(auto-fill, minmax(13rem, 1fr)); gap: 0.1rem 1.5rem; }
 .rest li { display: flex; justify-content: space-between; gap: 0.75rem; padding: 0.3rem 0; font-size: 0.8125rem; border-bottom: 1px dotted var(--rule); }
 .rest li span:last-child { color: var(--muted); font-variant-numeric: tabular-nums; }
 
@@ -327,7 +338,7 @@ footer p { margin: 0.25rem 0; max-width: 70ch; overflow-wrap: anywhere; }
   table, tbody, tr, th, td { display: block; width: 100%; }
   tbody tr { padding: 0.6rem 0; }
   tbody tr + tr { border-top: 1px solid var(--rule); }
-  tbody th, td { padding: 0.15rem 1rem; text-align: left; }
+  tbody th, td { padding: 0.15rem 0.4rem; text-align: left; }
   tbody th { font-size: 1rem; }
   td::before { content: attr(data-label); display: inline-block; min-width: 9rem; color: var(--muted); font-size: 0.8125rem; }
   .bar { max-width: 16rem; }
@@ -395,7 +406,7 @@ export function render({
       <section aria-labelledby="dirs-heading">
         <h2 id="dirs-heading">Where the gap is</h2>
         <p class="lede">Largest failing-subtest counts first. A directory is worth reading when its count is high and its file count is low: that is one cause behind many tests.</p>
-        ${renderDirectories(summary, delta)}
+        ${renderDirectories(summary, delta, previousRun)}
       </section>
 
       <section aria-labelledby="clusters-heading">
