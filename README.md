@@ -83,4 +83,5 @@ while you evaluate it. Nothing in the page calls out to another origin.
   fails in Ladybird") is not implemented.
 - History is whatever is stored locally. There is no database.
 - The page caps the directory table at 30 rows, clusters at 40, and the timeout
-  and crash lists at 200 entries each. `index.json` holds the full set.
+  and crash lists at 200 entries each. `index.json` holds every directory and
+  cluster; the full per-file set is in `data/runs/<revision>.json`.

@@ -179,7 +179,7 @@ function renderProblems(records) {
       .map((record) => `<li><code>${escapeHtml(record.path)}</code></li>`)
       .join("")}</ul>${
       items.length > shown.length
-        ? `<p class="note">First 200 of ${formatNumber(items.length)}. The JSON file holds all of them.</p>`
+        ? `<p class="note">First 200 of ${formatNumber(items.length)}. The stored run file holds the rest.</p>`
         : ""
     }`;
   };

@@ -1,4 +1,5 @@
 node_modules/
 data/cache/
+data/runs/
 site/
 .superpowers/

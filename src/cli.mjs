@@ -1,3 +1,4 @@
+#!/usr/bin/env node
 import { mkdir, readdir, readFile, writeFile } from "node:fs/promises";
 import { join, resolve } from "node:path";
 import { listRuns, fetchSummary } from "./wpt.mjs";
