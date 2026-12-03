@@ -13,5 +13,8 @@
     "build": "node src/cli.mjs build",
     "all": "node src/cli.mjs all"
   },
+  "bin": {
+    "ladybird-gap": "src/cli.mjs"
+  },
   "license": "MIT"
 }
