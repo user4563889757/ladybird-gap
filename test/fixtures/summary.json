@@ -1,0 +1,198 @@
+{
+ "/WebCryptoAPI/import_export/rsa_importKey.https.any.html": {
+  "c": [
+   1056,
+   1056
+  ],
+  "s": "O"
+ },
+ "/compute-pressure/compute_pressure_basic.https.window.html?globalScope=dedicated_worker": {
+  "c": [
+   0,
+   5
+  ],
+  "s": "E"
+ },
+ "/cookies/third-party-cookies/third-party-cookies.tentative.https.html": {
+  "c": [
+   0,
+   0
+  ],
+  "s": "O"
+ },
+ "/css/css-fonts/font-display/font-display.html": {
+  "c": [
+   0,
+   0
+  ],
+  "s": "F"
+ },
+ "/css/css-masking/mask-image/backdrop-filter-mask-image-multi-layer-after-load.tentative.html": {
+  "c": [
+   0,
+   0
+  ],
+  "s": "P"
+ },
+ "/css/selectors/media/media-loading-state.sub.html": {
+  "c": [
+   0,
+   0
+  ],
+  "s": "C"
+ },
+ "/event-timing/modal-dialog-interrupt-paint.html": {
+  "c": [
+   0,
+   0
+  ],
+  "s": "C"
+ },
+ "/fake/unknown-status.html": {
+  "c": [
+   1,
+   4
+  ],
+  "s": "X"
+ },
+ "/fetch/compression-dictionary/dictionary-registration.tentative.https.html": {
+  "c": [
+   0,
+   22
+  ],
+  "s": "O"
+ },
+ "/fetch/security/dangling-markup/dangling-markup-mitigation.tentative.https.html": {
+  "c": [
+   0,
+   1
+  ],
+  "s": "E"
+ },
+ "/html/browsers/the-window-object/open-close/declarative-windowfeatures.tentative.html": {
+  "c": [
+   0,
+   0
+  ],
+  "s": "T"
+ },
+ "/html/semantics/embedded-content/the-object-element/object-param-url.html": {
+  "c": [
+   0,
+   0
+  ],
+  "s": "P"
+ },
+ "/html/semantics/forms/customizable-combobox/customizable-combobox-appearance.html": {
+  "c": [
+   0,
+   0
+  ],
+  "s": "F"
+ },
+ "/html/semantics/tabular-data/processing-model-1/span-limits.html": {
+  "c": [
+   0,
+   0
+  ],
+  "s": "C"
+ },
+ "/measure-memory/detached.https.window.html": {
+  "c": [
+   0,
+   1
+  ],
+  "s": "T"
+ },
+ "/mediacapture-record/MediaRecorder-peerconnection.https.html?kinds=video&mimeType=video/webm;codecs=vp9": {
+  "c": [
+   0,
+   2
+  ],
+  "s": "T"
+ },
+ "/permissions-policy/permissions-policy-nested-header-policy-allowed-for-self.https.sub.html": {
+  "c": [
+   0,
+   6
+  ],
+  "s": "T"
+ },
+ "/png/apng/acTL-plays-two.html": {
+  "c": [
+   0,
+   0
+  ],
+  "s": "P"
+ },
+ "/signed-exchange/sxg-invalid-utf8-inner-url.tentative.html": {
+  "c": [
+   0,
+   0
+  ],
+  "s": "C"
+ },
+ "/svg/pservers/reftests/pattern-transform-03.svg": {
+  "c": [
+   0,
+   0
+  ],
+  "s": "P"
+ },
+ "/wasm/jsapi/esm-integration/js-wasm-cycle.tentative.any.js": {
+  "c": [
+   0,
+   0
+  ],
+  "s": "S"
+ },
+ "/webdriver/tests/bidi/browsing_context/reload/wait.py": {
+  "c": [
+   12,
+   15
+  ],
+  "s": "O"
+ },
+ "/webrtc-svc/RTCRtpParameters-scalability-h264.html": {
+  "c": [
+   0,
+   3
+  ],
+  "s": "E"
+ },
+ "/webrtc/RTCPeerConnection-addTcpIceCandidate.html": {
+  "c": [
+   80,
+   83
+  ],
+  "s": "O"
+ },
+ "/webrtc/simulcast/screenshare.https.html": {
+  "c": [
+   0,
+   1
+  ],
+  "s": "E"
+ },
+ "/websockets/binary/001.html?wpt_flags=websocket-h3": {
+  "c": [
+   0,
+   0
+  ],
+  "s": "S"
+ },
+ "/webvtt/rendering/cues-with-video/processing-model/regions/scroll_up.html": {
+  "c": [
+   0,
+   0
+  ],
+  "s": "F"
+ },
+ "/xml/xslt/large-cdata.html": {
+  "c": [
+   0,
+   0
+  ],
+  "s": "F"
+ }
+}
