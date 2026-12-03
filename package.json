@@ -1,0 +1,17 @@
+{
+  "name": "ladybird-gap",
+  "version": "0.1.0",
+  "private": true,
+  "type": "module",
+  "description": "Rank Ladybird's Web Platform Test gaps into a worklist",
+  "engines": {
+    "node": ">=22"
+  },
+  "scripts": {
+    "test": "node --test",
+    "fetch": "node src/cli.mjs fetch",
+    "build": "node src/cli.mjs build",
+    "all": "node src/cli.mjs all"
+  },
+  "license": "MIT"
+}
