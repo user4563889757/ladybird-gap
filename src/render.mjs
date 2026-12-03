@@ -11,6 +11,21 @@ function formatRatio(passing, total) {
   return `${((passing / total) * 100).toFixed(2)}%`;
 }
 
+const timestampFormat = new Intl.DateTimeFormat("en-GB", {
+  day: "numeric",
+  month: "short",
+  year: "numeric",
+  hour: "2-digit",
+  minute: "2-digit",
+  timeZone: "UTC",
+  timeZoneName: "short",
+});
+
+function formatTimestamp(value) {
+  const date = new Date(value);
+  return Number.isNaN(date.valueOf()) ? String(value) : timestampFormat.format(date);
+}
+
 function escapeHtml(value) {
   return String(value)
     .replaceAll("&", "&amp;")
@@ -33,13 +48,11 @@ function formatDelta(value) {
   };
 }
 
-const passingFiles = (summary) => (summary.statusCounts.P ?? 0) + (summary.statusCounts.O ?? 0);
-
 function renderTotals(summary) {
   const rows = [
     ["Test files", formatNumber(summary.fileCount)],
-    ["Passing", formatNumber(passingFiles(summary))],
-    ["Failing", formatNumber(summary.statusCounts.F ?? 0)],
+    ["Passing files", formatNumber(summary.passingFiles)],
+    ["Failing files", formatNumber(summary.failingFiles)],
     ["Errors", formatNumber(summary.statusCounts.E ?? 0)],
     ["Timeouts", formatNumber(summary.statusCounts.T ?? 0)],
     ["Crashes", formatNumber(summary.statusCounts.C ?? 0)],
@@ -188,11 +201,11 @@ function renderProblems(records) {
 const STYLES = `
 :root {
   color-scheme: light;
-  --paper: #faf8f4;
+  --paper: #f4f5f6;
   --surface: #ffffff;
   --ink: #191a1d;
   --muted: #5b5c64;
-  --rule: #e2ded4;
+  --rule: #dcdfe3;
   --accent: #2c4a86;
   --accent-soft: #dfe5f1;
   --better: #1d6a45;
@@ -271,7 +284,7 @@ tbody tr:hover { background: #fcfbf8; }
 .rest { border-top: 1px solid var(--rule); }
 .rest > summary { padding: 0.6rem 1rem; font-size: 0.8125rem; }
 .rest ul { list-style: none; margin: 0; padding: 0 1rem 0.75rem; display: grid; grid-template-columns: repeat(auto-fill, minmax(13rem, 1fr)); gap: 0.1rem 1.5rem; }
-.rest li { display: flex; justify-content: space-between; gap: 0.75rem; padding: 0.1rem 0; font-size: 0.8125rem; border-bottom: 1px dotted var(--rule); }
+.rest li { display: flex; justify-content: space-between; gap: 0.75rem; padding: 0.3rem 0; font-size: 0.8125rem; border-bottom: 1px dotted var(--rule); }
 .rest li span:last-child { color: var(--muted); font-variant-numeric: tabular-nums; }
 
 .clusters { list-style: none; margin: 0; padding: 0; background: var(--surface); border: 1px solid var(--rule); border-radius: var(--radius); }
@@ -310,7 +323,7 @@ footer p { margin: 0.25rem 0; max-width: 70ch; overflow-wrap: anywhere; }
   .totals div:nth-child(even) { border-left: 1px solid var(--rule); }
   .totals div:nth-child(n + 3) { border-top: 1px solid var(--rule); }
   thead { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); }
-  caption { border-bottom: 1px solid var(--rule); }
+  caption { display: block; width: 100%; border-bottom: 1px solid var(--rule); }
   table, tbody, tr, th, td { display: block; width: 100%; }
   tbody tr { padding: 0.6rem 0; }
   tbody tr + tr { border-top: 1px solid var(--rule); }
@@ -344,13 +357,10 @@ export function render({
   generatedAt,
   records = [],
 }) {
-  const generated = new Date(generatedAt);
-  const generatedLabel = Number.isNaN(generated.valueOf())
-    ? generatedAt
-    : generated.toISOString().replace("T", " ").replace(/\.\d+Z$/, " UTC");
+  const generatedLabel = formatTimestamp(generatedAt);
 
   const previous = previousRun
-    ? `Previous run <code>${escapeHtml(previousRun.revision)}</code> from ${escapeHtml(previousRun.createdAt)}.`
+    ? `Previous run <code>${escapeHtml(previousRun.revision)}</code> from ${escapeHtml(formatTimestamp(previousRun.createdAt))}.`
     : "This is the first stored run, so there is no change column yet.";
 
   const html = `<!doctype html>
@@ -369,9 +379,9 @@ export function render({
     <p class="runline">
       Run <a href="${escapeHtml(run.resultsUrl)}"><code>${escapeHtml(run.revision)}</code></a>
       · Ladybird <code>${escapeHtml(run.browserVersion)}</code>
-      · ${escapeHtml(run.createdAt)}
+      · ${escapeHtml(formatTimestamp(run.createdAt))}
     </p>
-    <p class="subtests"><strong>${formatRatio(summary.subtestsPassing, summary.subtestsTotal)}</strong> of ${formatNumber(summary.subtestsTotal)} subtests pass (${formatNumber(summary.subtestsPassing)} passing).</p>
+    <p class="subtests">Subtests: ${formatNumber(summary.subtestsPassing)} of ${formatNumber(summary.subtestsTotal)} pass (<strong>${formatRatio(summary.subtestsPassing, summary.subtestsTotal)}</strong>).</p>
   </div>
 </header>
 <main id="main">

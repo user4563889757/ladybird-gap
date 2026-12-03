@@ -12,6 +12,8 @@ const run = {
 
 const summary = {
   fileCount: 127550,
+  passingFiles: 103653,
+  failingFiles: 21840,
   statusCounts: { P: 23691, O: 92308, F: 8211, E: 2262, T: 961, C: 35, S: 81, PF: 1 },
   subtestsPassing: 2181754,
   subtestsTotal: 2254258,
@@ -90,6 +92,12 @@ test("the page has one row per directory and one entry per cluster", () => {
 test("the page shows the previous run when there is one", () => {
   const { html } = renderFixture();
   assert.match(html, /abcdef1234/);
+});
+
+test("timestamps are formatted for reading, not echoed raw", () => {
+  const { html } = renderFixture();
+  assert.match(html, /3 Dec 2026/);
+  assert.doesNotMatch(html, /2026-12-03T19:30:06Z/);
 });
 
 test("the page omits the delta column cleanly with no previous run", () => {

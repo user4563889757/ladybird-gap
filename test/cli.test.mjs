@@ -99,7 +99,7 @@ test("build accepts a single stored run and reports it as the first", async () =
   const root = await workspace();
   await writeFile(
     join(root, "data", "runs", "only.json"),
-    JSON.stringify(stored("cccc3333", "2026-12-03T00:00:00Z", [record("/dom/a.html", "P", 4, 4)])),
+    JSON.stringify(stored("cccc3333", "2026-12-03T00:00:00Z", [record("/dom/a.html", "F", 1, 10)])),
   );
 
   await run(process.execPath, [
@@ -113,4 +113,5 @@ test("build accepts a single stored run and reports it as the first", async () =
 
   const html = await readFile(join(root, "site", "index.html"), "utf8");
   assert.match(html, /first stored run/i);
+  assert.doesNotMatch(html, /class="worse"/, "no invented change on the first run");
 });

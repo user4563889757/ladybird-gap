@@ -85,10 +85,9 @@ async function buildCommand({ dataDir, siteDir }) {
 
   const summary = aggregate(current.records);
   const clusters = clusterFailures(current.records);
-  const delta = diffDirectories(
-    previous ? aggregate(previous.records) : null,
-    summary,
-  );
+  const delta = previous
+    ? diffDirectories(aggregate(previous.records), summary)
+    : [];
 
   const { html, json } = render({
     run: current.run,
