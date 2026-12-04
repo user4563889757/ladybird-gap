@@ -161,6 +161,11 @@ test("the page escapes paths instead of embedding raw markup", () => {
   assert.match(html, /&lt;script&gt;/);
 });
 
+test("the page says it is independent", () => {
+  const { html } = renderFixture();
+  assert.match(html, /Not affiliated with the Ladybird Browser Initiative/);
+});
+
 test("the page stays self-contained", () => {
   const { html } = renderFixture();
   assert.ok(!/<link[^>]+href="https?:/.test(html), "no remote stylesheet");

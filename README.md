@@ -73,6 +73,11 @@ node --test
 Tests use recorded fixtures and never touch the network. The fixtures come from
 the 2026-12-03 Ladybird run.
 
+## Not affiliated
+
+This is an independent project. It is not affiliated with the Ladybird Browser
+Initiative or the Web Platform Tests project. Test results come from wpt.fyi.
+
 ## Hosting
 
 `site/` is plain static files. Serve it from any static host, or from a tunnel

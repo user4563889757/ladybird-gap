@@ -427,6 +427,7 @@ export function render({
     <p>Built ${escapeHtml(generatedLabel)} from the wpt.fyi summary for this run. ${previous}</p>
     <p>Clusters group failing files whose names share a directory and stem after removing variants and numeric suffixes. Status letters come from wpt.fyi unchanged; anything outside the known set is listed as unknown in the JSON.</p>
     <p>Source: <a href="${escapeHtml(run.resultsUrl)}">${escapeHtml(run.resultsUrl)}</a></p>
+    <p>Independent project. Not affiliated with the Ladybird Browser Initiative or the Web Platform Tests project.</p>
   </div>
 </footer>
 </body>
